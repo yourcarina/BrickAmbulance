@@ -1,0 +1,14 @@
+allow su default_prop:file { read open getattr }
+allow su input_device:chr_file { read open ioctl getattr }
+allow su system_file:file execute_no_trans
+allow su servicemanager:service_manager find
+allow su adb_data_file:file { create read write unlink open getattr }
+allow su adb_data_file:dir { search write add_name remove_name open getattr }
+allow su system_data_file:file { read write unlink rename open getattr }
+allow su system_data_file:dir { search write add_name remove_name open getattr }
+allow su property_data_file:file { read write rename unlink open getattr }
+allow su property_data_file:dir { search write open getattr }
+allow su settings_provider:content_provider { read write delete }
+allow su system_server:binder { call transfer }
+allow su init:unix_stream_socket connectto
+allow su powerctl:power { reboot }
